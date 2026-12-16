@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Scheme Finder - find the government schemes your family may qualify for</title>
+<meta name="description" content="A guide to Andhra Pradesh and central government schemes for families and students. Every result cites the official source and the criterion it matched.">
+<style>
+:root{
+  --ink:#16211c; --ink-soft:#4b5a52; --line:#dfe5e0; --bg:#f6f7f4;
+  --card:#ffffff; --accent:#1f6b4a; --accent-soft:#e8f2ec;
+  --warn:#8a5a00; --warn-bg:#fdf3e0; --warn-line:#f0d9a8;
+  --ok:#1f6b4a; --ok-bg:#e8f2ec;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.site-head{background:var(--card);border-bottom:1px solid var(--line);padding:22px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:11px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.5px}
+.site-head h1{font-size:22px;margin:0;letter-spacing:-.2px}
+.tag{margin:1px 0 0;color:var(--ink-soft);font-size:13px}
+.lead{margin:14px 0 0;color:var(--ink-soft);font-size:15px;max-width:62ch}
+.disclaimer{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:#5c3d00;font-size:14px;padding:11px 0}
+.disclaimer strong{color:#3f2a00}
+main{padding:24px 0 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:0 0 18px}
+.panel h2{font-size:18px;margin:0 0 12px}
+.fineprint{color:var(--ink-soft);font-size:13.5px;margin:12px 0 0}
+.branches{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:600px){.branches{grid-template-columns:1fr}}
+.branch{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.branch:hover{border-color:var(--accent);background:var(--accent-soft)}
+.branch[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.branch-title{display:block;font-weight:650;font-size:16px}
+.branch-sub{display:block;color:var(--ink-soft);font-size:13.5px;margin-top:3px}
+.hidden{display:none !important}
+.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:4px}
+.q-label{font-weight:600;font-size:15px;margin-bottom:3px}
+.q-help{color:var(--ink-soft);font-size:13px;margin:0 0 9px}
+.q input[type=number],.q select,.q input[type=text]{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  font:inherit;background:#fff;color:inherit;max-width:340px
+}
+.q input:focus,.q select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:13px 22px;font:inherit;font-weight:600;cursor:pointer}
+.primary:hover{background:#18563b}
+.hint{color:var(--ink-soft);font-size:13px;max-width:46ch}
+.summary{background:#fbfcfb;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.summary h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.summary dt{color:var(--ink-soft)}
+.summary dd{margin:0}
+.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.count{font-size:14px;color:var(--ink-soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 16px}
+.card h3{margin:0;font-size:17px;line-height:1.35;max-width:56ch}
+.badge{font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.check{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
+.meta{color:var(--ink-soft);font-size:13px;margin:6px 0 0}
+.benefit{margin:14px 0 0;background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.sect{margin:16px 0 0}
+.sect h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft)}
+.crit{list-style:none;margin:0;padding:0}
+.crit li{padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.crit li:first-child{border-top:0;padding-top:0}
+.crit .label{font-weight:600}
+.crit blockquote{margin:4px 0 0;padding:0 0 0 11px;border-left:2.5px solid var(--accent);color:var(--ink-soft);font-size:13.5px;font-style:normal}
+.amb li{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:11px 13px;font-size:14px}
+.amb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.amb .label{font-weight:650;color:#5c3d00}
+.amb blockquote{margin:5px 0 0;padding-left:11px;border-left:2.5px solid var(--warn-line);color:#6b4a08;font-size:13.5px}
+.amb p{margin:5px 0 0;color:#5c3d00}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:620px){.cols{grid-template-columns:1fr}}
+ul.plain{margin:0;padding-left:18px;font-size:14px}
+ul.plain li{margin:3px 0}
+.src{font-size:13px;color:var(--ink-soft);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.src a{color:var(--accent)}
+.empty{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:18px 20px;color:#5c3d00}
+.empty h3{margin:0 0 8px;font-size:16px;color:#3f2a00}
+.empty p{margin:6px 0;font-size:14.5px}
+.sourcelist{list-style:none;margin:0;padding:0;font-size:13.5px}
+.sourcelist li{padding:9px 0;border-top:1px solid var(--line)}
+.sourcelist li:first-child{border-top:0}
+.sourcelist .t{font-weight:600;display:block}
+.sourcelist a{color:var(--accent);word-break:break-all}
+.checked{color:var(--ink-soft);font-size:12.5px}
+.site-foot{border-top:1px solid var(--line);background:var(--card);padding:18px 0;color:var(--ink-soft);font-size:13px}
+.site-foot p{margin:0}
+code{background:#f0f2ef;padding:1px 5px;border-radius:5px;font-size:12.5px}
+
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">AP</span>
+      <div>
+        <h1>Scheme Finder</h1>
+        <p class="tag">Andhra Pradesh households and students</p>
+      </div>
+    </div>
+    <p class="lead">Answer a few questions. See which government schemes you may qualify for, what to carry, and where to apply - with the official source for every rule.</p>
+  </div>
+</header>
+
+<div class="disclaimer" role="note">
+  <div class="wrap">
+    <strong>This is a guide, not an official determination.</strong>
+    The office that runs each scheme decides who gets it, on the documents you produce. Nothing here is a sanction or a promise of payment.
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <section class="panel" id="start">
+    <h2>Who are you checking for?</h2>
+    <div class="branches">
+      <button class="branch" data-branch="student" type="button">
+        <span class="branch-title">A student</span>
+        <span class="branch-sub">Scholarships, fee reimbursement, hostel and maintenance support</span>
+      </button>
+      <button class="branch" data-branch="family" type="button">
+        <span class="branch-title">A household</span>
+        <span class="branch-sub">Pension, ration card, farm income support, housing, health cover</span>
+      </button>
+    </div>
+    <p class="fineprint">Every rule below was read from an official page: india.gov.in, the AP state portals, or the scheme's own government site. The date each source was checked is printed on every result.</p>
+  </section>
+
+  <form id="quiz" class="panel hidden" novalidate>
+    <div class="quiz-head">
+      <h2 id="quiz-title">Your details</h2>
+      <button type="button" class="linkbtn" id="restart">Start over</button>
+    </div>
+    <p class="fineprint">Nothing is sent anywhere. This page runs entirely in your browser.</p>
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="primary" type="submit">Show my schemes</button>
+      <span class="hint">Answer what you know. "Don't know" is a real answer - we will tell you what to check at the office.</span>
+    </div>
+  </form>
+
+  <section id="results" class="hidden" aria-live="polite"></section>
+
+  <section class="panel" id="sources">
+    <h2>Sources and when they were checked</h2>
+    <p class="fineprint">The same list is in the repository as <code>data/schemes.json</code>, with the criterion quoted against each scheme, so anyone can audit it.</p>
+    <ul class="sourcelist" id="sourcelist"></ul>
+    <p class="fineprint">Rules of this dataset: official sources only (india.gov.in, AP state portals, or the scheme's own government page); no invented amounts, deadlines or thresholds; anything the official page does not state is marked "check at the office".</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Built as a prototype guide. Data last checked <span id="checked">2026-12-16</span>. If a scheme has changed since then, the official page is right and this page is out of date.</p>
+  </div>
+</footer>
+
+<script id="scheme-data" type="application/json">
+{
+ "meta": {
+  "title": "Andhra Pradesh Scheme Eligibility Finder",
+  "built": "2026-12-16",
+  "checked_on": "2026-12-16",
+  "disclaimer": "This is a guide, not an official determination. Every scheme is decided by the office that runs it, on the documents you produce. Nothing here is a sanction."
+ },
+ "sources": [
+  {
+   "id": "jnanabhumi",
+   "title": "Jnanabhumi - AP education and scholarship portal (Social Welfare Dept)",
+   "url": "https://jnanabhumi.ap.gov.in/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sspensions_about",
+   "title": "NTR Bharosa Pension Scheme - eligibility and pension amounts",
+   "url": "https://sspensions.ap.gov.in/SSP/Home/About",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sspensions_home",
+   "title": "NTR Bharosa Pension Scheme - G.O.Ms.No.43 dated 13.06.2024 pension revision",
+   "url": "https://sspensions.ap.gov.in/SSP/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "pmkisan_faq",
+   "title": "PM-KISAN - official FAQs (Department of Agriculture and Farmers Welfare)",
+   "url": "https://pmkisan.gov.in/Documents/FAQPMKISAN.pdf",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "pmkisan_ext",
+   "title": "PM-KISAN extended to all landholding farmer families irrespective of land size (31 May 2019)",
+   "url": "https://www.pmindia.gov.in/en/news_updates/pm-kisan-scheme-extension-to-include-all-eligible-farmer-families-irrespective-of-the-size-of-land-holdings/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nha_pmjay",
+   "title": "Ayushman Bharat PM-JAY - National Health Authority",
+   "url": "https://nha.gov.in/PM-JAY",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nrega",
+   "title": "Mahatma Gandhi NREGA - Department of Rural Development",
+   "url": "https://nrega.dord.gov.in/MGNREGA_new/Nrega_home.aspx",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "dord_pmayg",
+   "title": "Pradhan Mantri Awaas Yojana - Gramin - Department of Rural Development",
+   "url": "https://www.dord.gov.in/offerings/schemes-and-services/details/pradhan-mantri-awaas-yojana-gramin-pmay-g-gM3cTNtQWa",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "pfrda_apy",
+   "title": "Atal Pension Yojana - PFRDA",
+   "url": "https://pfrda.org.in/schemes/atal-pension-yojana-apy",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "civilsupplies",
+   "title": "AP Department of Consumer Affairs, Food and Civil Supplies - PDS price list",
+   "url": "https://civilsupplies.ap.gov.in/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nfsa_ap",
+   "title": "NFSA - Andhra Pradesh state page (ration card types)",
+   "url": "https://nfsa.gov.in/State/AP",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sj_prematric",
+   "title": "Pre-Matric Scholarship Scheme for Scheduled Castes and Others - Ministry of Social Justice and Empowerment",
+   "url": "https://socialjustice.gov.in/schemes/23",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sj_pms_sc",
+   "title": "Post-Matric Scholarship for SC students - Ministry of Social Justice and Empowerment",
+   "url": "https://socialjustice.gov.in/schemes/25",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sj_pms_sc_guidelines",
+   "title": "PMS-SC scheme guidelines 2020-21 to 2025-26 (PDF)",
+   "url": "https://socialjustice.gov.in/writereaddata/UploadFile/PMS_for_SCs_Scheme_Guidelines.pdf",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "dsel_nmms",
+   "title": "National Means-cum-Merit Scholarship Scheme - Department of School Education and Literacy",
+   "url": "https://www.dsel-education.gov.in/offerings/schemes-and-services/details/national-means-cum-merit-scholarship-scheme-IzNyYTMtQWa",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nsp_csss",
+   "title": "PM-USP Central Sector Scheme of Scholarship for College and University Students - guidelines (PDF)",
+   "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nsp",
+   "title": "National Scholarship Portal",
+   "url": "https://scholarships.gov.in/",
+   "checked": "2026-12-16"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "ap-pms-rtf",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "AP Post-Matric Scholarship - RTF (full tuition fee reimbursement)",
+   "authority": "Government of Andhra Pradesh, Social Welfare Department (Jnanabhumi)",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Full fee - tuition, special, other and exam fees - is reimbursed to the college on the student's behalf.",
+    "quote": "To provide full fee reimbursement to every eligible student, i.e.Full Fee (Tuition Fee, Special Fees, Other Fees & Exam Fees)"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC_OTHER",
+        "KAPU",
+        "MINORITY",
+        "DISABLED"
+       ],
+       "label": "Category",
+       "quote": "all eligible students belonging to the SC, ST, BC, EBC (other than Kapu), Kapu, Minority, Differently Abled categories"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "pursuing Polytechnic, ITI and Degree & above level courses in Government/Aided/Private colleges, affiliated to State Universities / Boards"
+      },
+      {
+       "field": "college_type",
+       "op": "in",
+       "value": [
+        "GOVT",
+        "AIDED",
+        "PRIVATE_AFFILIATED"
+       ],
+       "label": "Type of college",
+       "quote": "In-eligible students: Studying in Private Universities / Deemed Universities. Pursuing Correspondence / Distance education courses. Admitted under Management / Spot Quota"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "The total family annual income to be less than or equal to Rs.2.50 lakhs"
+      },
+      {
+       "field": "attendance",
+       "op": "in",
+       "value": [
+        "75_PLUS"
+       ],
+       "label": "Attendance",
+       "quote": "75% of the aggregate attendance is mandatory for release of scholarships"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Land holding",
+     "quote": "The total land holding of the family to be less than 10.00 acres of wet or 25.00 acres of dry or 25.00 acres both wet and dry land together",
+     "note": "Wet and dry land are counted differently, so the college works this out from your land record."
+    },
+    {
+     "label": "Family assets",
+     "quote": "No member of the family should be a government employee/ pensioner. No member of the family should own a four-wheeler (Taxies/Tractors/Autos are exempted). No member of the family should be an income tax payee",
+     "note": "We do not ask these. If any applies, tell the college - it decides."
+    }
+   ],
+   "documents": [
+    "Jnanabhumi Scholarship Application Form (JSAF) from the college",
+    "Aadhaar card",
+    "Caste certificate from the Village/Ward Secretariat",
+    "Income certificate from the Village/Ward Secretariat",
+    "Ration card, if available",
+    "SSC certificate or date of birth certificate",
+    "Nativity certificate from MeeSeva / Revenue Department",
+    "Bank account details of the student",
+    "Passport photo and signature"
+   ],
+   "apply_at": [
+    "Get the JSAF from your college and submit it to the Principal at admission",
+    "The Principal submits it online on Jnanabhumi",
+    "Then complete biometric verification at a MeeSeva centre using your Jnanabhumi application id and Aadhaar"
+   ]
+  },
+  {
+   "id": "ap-pms-mtf",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "AP Post-Matric Scholarship - MTF (maintenance / food and hostel charges)",
+   "authority": "Government of Andhra Pradesh, Social Welfare Department (Jnanabhumi)",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Rs.10,000 per year for ITI, Rs.15,000 for polytechnic, Rs.20,000 for degree and above, paid into the mother's account.",
+    "quote": "To provide Rs.10,000/- per person to ITI students, Rs.15,000/- per person to Polytechnic students, Rs.20,000/- per person for other Degree and above courses per year to every eligible student for food and hostel expenses. MTF shall be credited into the respective account of the mother of the eligible student"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC_OTHER",
+        "KAPU",
+        "MINORITY",
+        "DISABLED"
+       ],
+       "label": "Category",
+       "quote": "all eligible students belonging to the SC, ST, BC, EBC (other than Kapu), Kapu, Minority, Differently Abled categories"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "pursuing Polytechnic, ITI and Degree & above level courses in Government/Aided/Private colleges"
+      },
+      {
+       "field": "college_type",
+       "op": "in",
+       "value": [
+        "GOVT",
+        "AIDED",
+        "PRIVATE_AFFILIATED"
+       ],
+       "label": "Type of college",
+       "quote": "In-eligible students: Studying in Private Universities / Deemed Universities"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "The total family annual income to be less than or equal to Rs.2.50 lakhs"
+      },
+      {
+       "field": "attendance",
+       "op": "in",
+       "value": [
+        "75_PLUS"
+       ],
+       "label": "Attendance",
+       "quote": "75% of the aggregate attendance is mandatory for release of scholarships"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Mother's bank account",
+     "quote": "MTF shall be credited into the respective account of the mother of the eligible student",
+     "note": "The official page does not say what happens if the mother's account is not available. Ask the college office."
+    }
+   ],
+   "documents": [
+    "Same Jnanabhumi application as RTF",
+    "Mother's bank account details",
+    "Aadhaar of student and mother",
+    "Attendance record from the college"
+   ],
+   "apply_at": [
+    "Applied together with RTF through the college on Jnanabhumi",
+    "Attendance is verified by the college before release"
+   ]
+  },
+  {
+   "id": "ap-st-otr",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "One Time Registration (OTR) - required first step for Scheduled Tribe students",
+   "authority": "Government of Andhra Pradesh, Jnanabhumi",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Not a benefit on its own. It is the registration that must be finished before an ST scholarship application can be submitted.",
+    "quote": "All Scheduled Tribe (ST) students seeking scholarships are hereby informed to complete One Time Registration (OTR) prior to scholarship application submission"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "ST"
+       ],
+       "label": "Category",
+       "quote": "All Scheduled Tribe (ST) students seeking scholarships"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "students seeking scholarships"
+      },
+      {
+       "field": "otr_done",
+       "op": "in",
+       "value": [
+        "NO"
+       ],
+       "label": "OTR not done yet",
+       "quote": "All Scheduled Tribe (ST) students seeking scholarships are hereby informed to complete One Time Registration (OTR) prior to scholarship application submission"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Where the OTR link is",
+     "quote": "Proceed to OTR registration portal",
+     "note": "The portal link sits in the notice on the Jnanabhumi home page. We did not record a separate stable address for it, so open Jnanabhumi and use that notice."
+    }
+   ],
+   "documents": [
+    "Aadhaar",
+    "Caste (ST) certificate",
+    "SSC / date of birth proof",
+    "Active mobile number and email for the OTP"
+   ],
+   "apply_at": [
+    "Jnanabhumi home page notice, before the scholarship application",
+    "https://jnanabhumi.ap.gov.in/"
+   ]
+  },
+  {
+   "id": "prematric-sc",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "Pre-Matric Scholarship for SC students (classes IX and X)",
+   "authority": "Ministry of Social Justice and Empowerment, Government of India - paid through the State",
+   "source_id": "sj_prematric",
+   "benefit": {
+    "text": "A pre-matric scholarship for SC students in classes IX and X. The official page does not state the amount, so none is shown here.",
+    "quote": "To support, parents of children belonging to Schedules Caste and other disadvantaged categories for education of their wards studying at the Pre-Matric stage"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC"
+       ],
+       "label": "Category",
+       "quote": "Students should belong to Scheduled Caste"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "SCHOOL_9_10"
+       ],
+       "label": "Class",
+       "quote": "The students should be studying in class IX and X on a full time basis"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "Their Parent/Guardian's income should not exceed Rs. 2.50 lakh per annum"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Amount and last date",
+     "quote": "The Scheme is available for students pursuing studies in India only and will be awarded by the Government of the State/Union Territory to which the applicant belongs",
+     "note": "The page states the criteria but not the amount or the current deadline. Check at the school or the welfare office."
+    }
+   ],
+   "documents": [
+    "Caste certificate",
+    "Income certificate",
+    "Aadhaar",
+    "School bonafide / attendance certificate",
+    "Bank account details",
+    "Previous class marks memo"
+   ],
+   "apply_at": [
+    "Through the school, on the National Scholarship Portal (https://scholarships.gov.in/) or the State portal your school uses",
+    "Ask the school office which portal the current year uses"
+   ]
+  },
+  {
+   "id": "pms-sc",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "Post-Matric Scholarship for SC students (PMS-SC)",
+   "authority": "Ministry of Social Justice and Empowerment, Government of India - awarded by the State",
+   "source_id": "sj_pms_sc_guidelines",
+   "benefit": {
+    "text": "Financial assistance at post-matriculation stage for SC students, awarded by the State to which the student belongs. The guidelines set the rates; the page does not give one figure, so none is shown here.",
+    "quote": "The objective of the scheme is to appreciably increase the Gross Enrolment Ratio of SC students in higher education with a focus on those from the poorest households"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC"
+       ],
+       "label": "Category",
+       "quote": "POST MATRIC SCHOLARSHIPS TO THE STUDENTS BELONGING TO SCHEDULED CASTES FOR STUDIES IN INDIA"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "passed the Matriculation or Higher Secondary or any higher examination of a recognized University or Board will be eligible"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "Scholarships will be paid to the students whose parents'/guardians' income from all sources does not exceed Rs. 2,50,000/- (Rupees Two lakh Fifty thousand only) during the last Financial Year"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Combining with the AP state scholarship",
+     "quote": "These scholarships are available for studies in India only and the awardees are selected by the State Government/Union Territory to which the applicant actually belongs",
+     "note": "A student in AP usually applies through the AP portal. Whether this central scheme or the AP RTF/MTF applies, and whether both can be taken, is decided at the office."
+    }
+   ],
+   "documents": [
+    "Caste certificate",
+    "Income certificate of the last financial year",
+    "Aadhaar",
+    "Matriculation / previous qualification certificate",
+    "Fee receipt and bonafide from the college",
+    "Bank account in the student's name"
+   ],
+   "apply_at": [
+    "National Scholarship Portal: https://scholarships.gov.in/",
+    "In AP the same student is usually routed through Jnanabhumi; ask the college which one to use"
+   ]
+  },
+  {
+   "id": "nmms",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "National Means-cum-Merit Scholarship (NMMS) - class IX to XII",
+   "authority": "Department of School Education and Literacy, Government of India - test run by the State",
+   "source_id": "dsel_nmms",
+   "benefit": {
+    "text": "Rs.12,000 per year, from class IX through class XII.",
+    "quote": "The amount of scholarship is Rs. 12000/- per annum from 1st April 2017"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "SCHOOL_9_10",
+        "SCHOOL_11_12"
+       ],
+       "label": "Class",
+       "quote": "One lakh fresh scholarships are awarded to selected students of class IX every year and their continuation / renewal in classes X to XII"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 350000,
+       "label": "Family income",
+       "quote": "Students whose parental income from all sources is not more than Rs. 3,50,000/- per annum are eligible"
+      },
+      {
+       "field": "college_type",
+       "op": "in",
+       "value": [
+        "GOVT",
+        "AIDED",
+        "LOCAL_BODY"
+       ],
+       "label": "Type of school",
+       "quote": "The students should be studying as regular student in a Government, Government-aided and local body school. Students of NVS, KVS and residential schools are not entitled"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Selection test and marks",
+     "quote": "The students must have minimum of 55 % marks or equivalent grade in Class VII examination for appearing in selection test (relaxable by 5% for SC/ST students)",
+     "note": "Selection is by a State test at class VIII. We do not ask your class VII marks, so the school decides."
+    }
+   ],
+   "documents": [
+    "Income certificate",
+    "Class VII marks memo",
+    "School bonafide certificate",
+    "Caste certificate if claiming the 5% relaxation",
+    "Aadhaar",
+    "Bank account details"
+   ],
+   "apply_at": [
+    "Through the school when the State announces the class VIII selection test",
+    "Details on the State school education department site"
+   ]
+  },
+  {
+   "id": "csss",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+   "authority": "Ministry of Education, Government of India",
+   "source_id": "nsp_csss",
+   "benefit": {
+    "text": "Rs.12,000 per year at graduation level, Rs.20,000 per year at post-graduation level.",
+    "quote": "The rate of scholarship is Rs.12,000/-per annum at Graduation level for first three years of College and University courses and Rs.20,000/-per annum at Post-Graduation level"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "for pursuing graduate / postgraduate degree in colleges and universities and for professional courses"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 450000,
+       "label": "Family income",
+       "quote": "Students with gross parental/family income upto Rs. 4.5 lakh per annum are eligible for scholarship under the scheme"
+      },
+      {
+       "field": "merit_top20",
+       "op": "in",
+       "value": [
+        "YES"
+       ],
+       "label": "Class XII merit",
+       "quote": "Students who are above 80th percentile of successful candidates in the relevant stream from the respective Board of Examination in Class XII of 10+2 pattern or equivalent"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Merit cut-off per board",
+     "quote": "Students who are above 80th percentile of successful candidates in the relevant stream from the respective Board of Examination",
+     "note": "The percentile is worked out per board and stream. The portal shows whether you qualify when you apply."
+    }
+   ],
+   "documents": [
+    "Class XII marks memo",
+    "Income certificate",
+    "Aadhaar",
+    "College bonafide and fee receipt",
+    "Bank account seeded with Aadhaar"
+   ],
+   "apply_at": [
+    "National Scholarship Portal: https://scholarships.gov.in/",
+    "Apply in the first year of the course; renewal is yearly"
+   ]
+  },
+  {
+   "id": "ap-overseas-ambedkar",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "Ambedkar Overseas Vidya Nidhi (overseas PG / Ph.D / MBBS)",
+   "authority": "Government of Andhra Pradesh, Social Welfare Department (Jnanabhumi)",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Financial assistance to study abroad in a top-ranked university. The page does not state the amount.",
+    "quote": "Government of Andhra Pradesh is implementing Ambedkar Overseas Vidya Nidhi Scheme for providing financial assistance to eligible students belonging to SC/ST/BC/Minority/ EBC including Kapu students to pursue PG/Ph.D/MBBS courses"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC_OTHER",
+        "KAPU",
+        "MINORITY"
+       ],
+       "label": "Category",
+       "quote": "students belonging to SC/ST/BC/Minority/ EBC including Kapu students"
+      },
+      {
+       "field": "age",
+       "op": "lte",
+       "value": 35,
+       "label": "Age",
+       "quote": "Maximum age should not exceed 35 years as on date of publication"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 800000,
+       "label": "Family income",
+       "quote": "Family income shall not exceed Rs.8.00 lakhs per annum"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "to pursue PG/Ph.D/MBBS courses"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Current cycle and last date",
+     "quote": "Last Date 30.12.2023",
+     "note": "The Jnanabhumi page still shows the 2023-24 cycle and that last date. The scheme is on the official portal but this year's dates are not stated there. Check at the office before relying on it."
+    },
+    {
+     "label": "Marks and one-per-family",
+     "quote": "Only one candidate per family eligible. Post Graduate: 60% marks in Engineering/Management/Sciences etc.",
+     "note": "We do not ask your marks or whether a sibling already took it."
+    }
+   ],
+   "documents": [
+    "Caste certificate from the Village/Ward Secretariat",
+    "Income certificate physically certified by the District Collector",
+    "Ration card, if available",
+    "SSC / date of birth certificate",
+    "Aadhaar",
+    "Nativity certificate from MeeSeva / Revenue Department",
+    "Qualifying degree and marks memo",
+    "TOEFL / IELTS / GRE / GMAT score",
+    "Unconditional offer letter from the foreign university",
+    "NEET score card for MBBS",
+    "Passport and bank details",
+    "Self-certification of no prior government assistance"
+   ],
+   "apply_at": [
+    "Jnanabhumi: https://jnanabhumi.ap.gov.in/",
+    "Confirm the current cycle at the Social Welfare / Tribal Welfare office in your district"
+   ]
+  },
+  {
+   "id": "ntr-bharosa",
+   "branch": [
+    "family"
+   ],
+   "level": "state",
+   "name": "NTR Bharosa social security pension (old age, disabled and other pensions)",
+   "authority": "Government of Andhra Pradesh, Panchayat Raj and Rural Development (SSPensions)",
+   "source_id": "sspensions_about",
+   "benefit": {
+    "text": "Rs.4,000 per month for old age, widow, weavers, toddy tappers, fishermen, single women, ART and transgender pensions; Rs.6,000 per month for disabled persons; up to Rs.10,000 per month for fully disabled and for chronic kidney disease patients on dialysis.",
+    "quote": "enhancing the Social Security Pensions amount for Old Age Persons, Widow, Toddy Tappers, Weavers, Single women, Fishermen, ART (PLHIV) Persons, Traditional Cobblers, Transgender and Dappu Artists to Rs.4000/- per month, Disabled Persons and Multi Deformity Leprosy Persons to Rs.6000/- per month, Fully Disable Persons to Rs.10,000/- per month"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "age",
+       "op": "gte",
+       "value": 60,
+       "label": "Age",
+       "quote": "Old age persons, both male and female, who are 60 years of age or above and are destitute"
+      },
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "The proposed beneficiary shall be from BPL family holding white ration card"
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "field": "disability",
+       "op": "in",
+       "value": [
+        "FORTY_PLUS"
+       ],
+       "label": "Disability",
+       "quote": "Disabled persons having a minimum of 40% disability and No age limit"
+      },
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "The proposed beneficiary shall be from BPL family holding white ration card"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Other pensions not asked here",
+     "quote": "Widow Pension: As per the Marriage Act 18 years and above. Single Women Pension: Married women who are separated / deserted shall have above 35 years of age",
+     "note": "Widow, single women, toddy tapper, weaver, fisherman, cobbler, transgender and dappu artist pensions have their own conditions. We only ask age, disability and ration card, so ask the office about the rest."
+    },
+    {
+     "label": "Not covered by another pension",
+     "quote": "He/she are not covered under any other Pension Scheme",
+     "note": "The office checks this."
+    }
+   ],
+   "documents": [
+    "White ration card",
+    "Aadhaar",
+    "Age proof (SSC certificate or equivalent)",
+    "Disability certificate of 40% or more, if applying on disability",
+    "Bank account details in the beneficiary's name",
+    "Residence proof in the district"
+   ],
+   "apply_at": [
+    "Village/Ward Secretariat for rural areas; Municipal office for urban",
+    "Sanctioning authority: MPDO in rural areas",
+    "Status and details at https://sspensions.ap.gov.in/"
+   ]
+  },
+  {
+   "id": "pmkisan",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "PM-KISAN Samman Nidhi (income support for farmer families)",
+   "authority": "Department of Agriculture and Farmers Welfare, Government of India",
+   "source_id": "pmkisan_faq",
+   "benefit": {
+    "text": "Rs.6,000 per year per family, paid in three installments of Rs.2,000 every four months.",
+    "quote": "The benefit will be provided in three equal installments of Rs. 2000/- each for every 4 months period into the bank account of all eligible beneficiaries"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "occupation",
+       "op": "in",
+       "value": [
+        "FARMER_OWN"
+       ],
+       "label": "Occupation",
+       "quote": "All landholding farmer families having cultivable landholding ... whose names appear in the land records of States/UT"
+      },
+      {
+       "field": "land_acres",
+       "op": "gt",
+       "value": 0,
+       "label": "Land holding",
+       "quote": "all land holding eligible farmer families (subject to the prevalent exclusion criteria) would avail of the benefits under this scheme"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Exclusions",
+     "quote": "All superannuated/retired pensioners whose monthly pension is Rs.10,000/-or more ... All Persons who paid Income Tax in last assessment year",
+     "note": "Government employees, pensioners above the limit and income-tax payers are excluded. The office checks this against your records."
+    },
+    {
+     "label": "Land size",
+     "quote": "Landholder Farmer families with total cultivable holding upto 2 hectares",
+     "note": "The original FAQ states a 2 hectare cap, but the scheme was later extended to all landholding families irrespective of size (31 May 2019). If your holding is above about 4.9 acres, confirm at the office."
+    }
+   ],
+   "documents": [
+    "Land records (pahani / 1-B) showing your name",
+    "Aadhaar",
+    "Bank account seeded with Aadhaar",
+    "Mobile number for eKYC"
+   ],
+   "apply_at": [
+    "https://pmkisan.gov.in/ (self-registration and eKYC)",
+    "Village Secretariat / Agriculture office, or a CSC centre",
+    "eKYC is mandatory for registered farmers"
+   ]
+  },
+  {
+   "id": "pmjay",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Ayushman Bharat PM-JAY health cover (delivered in AP through Aarogyasri)",
+   "authority": "National Health Authority, Government of India; in Andhra Pradesh through the state health scheme",
+   "source_id": "nha_pmjay",
+   "benefit": {
+    "text": "Cashless hospital cover of Rs.5 lakh per family per year for secondary and tertiary care, with no cap on family size or age.",
+    "quote": "health cover of Rs. 5 lakhs per family per year for secondary and tertiary care hospitalization to over 12 crores poor and vulnerable families"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "The households included are based on the deprivation and occupational criteria of Socio-Economic Caste Census 2011 (SECC 2011) for rural and urban areas respectively"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Whether your family is on the list",
+     "quote": "There is no restriction on the family size, age or gender",
+     "note": "PM-JAY eligibility is fixed by the SECC 2011 list, not by income alone. A white ration card usually means you are on the AP list, but the Aarogyasri / PM-JAY office confirms it from your card number."
+    },
+    {
+     "label": "Aarogyasri page not reachable",
+     "quote": "",
+     "note": "The AP Aarogyasri site (aarogyasri.ap.gov.in) did not load when this data was collected, so the AP-specific rules are not quoted here."
+    }
+   ],
+   "documents": [
+    "Ration card",
+    "Aadhaar of all family members",
+    "Income certificate, if asked",
+    "Any existing Aarogyasri card"
+   ],
+   "apply_at": [
+    "Check your name at the Aarogyasri / PM-JAY counter in a government or empanelled private hospital",
+    "Village/Ward Secretariat",
+    "https://nha.gov.in/PM-JAY for the scheme; AP runs it through the state health department"
+   ]
+  },
+  {
+   "id": "mgnrega",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Mahatma Gandhi NREGA - 100 days of guaranteed wage work",
+   "authority": "Department of Rural Development, Government of India",
+   "source_id": "nrega",
+   "benefit": {
+    "text": "At least 100 days of guaranteed wage employment in a financial year for a rural household, paid as daily wages.",
+    "quote": "providing at least 100 days of guaranteed wage employment in a financial year to every rural household whose adult members volunteer to unskilled manual work"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "residence",
+       "op": "in",
+       "value": [
+        "VILLAGE"
+       ],
+       "label": "Where you live",
+       "quote": "every rural household whose adult members volunteer to unskilled manual work"
+      },
+      {
+       "field": "age",
+       "op": "gte",
+       "value": 18,
+       "label": "Age",
+       "quote": "every rural household whose adult members volunteer to unskilled manual work"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Wage rate",
+     "quote": "",
+     "note": "The page states the 100-day guarantee but not the current AP wage rate, so no rate is shown."
+    }
+   ],
+   "documents": [
+    "Job card (apply for one if the household has none)",
+    "Aadhaar",
+    "Bank or post office account",
+    "Passport photo",
+    "Residence proof in the village"
+   ],
+   "apply_at": [
+    "Gram Panchayat - ask for a job card application",
+    "Job card and muster details at https://nrega.dord.gov.in/"
+   ]
+  },
+  {
+   "id": "pmayg",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Pradhan Mantri Awaas Yojana - Gramin (rural housing)",
+   "authority": "Department of Rural Development, Government of India",
+   "source_id": "dord_pmayg",
+   "benefit": {
+    "text": "Assistance of Rs.1.20 lakh in plains towards building a house, with a minimum unit size of 25 sq.m.",
+    "quote": "There is an increased financial aid of Rs.1.20 lakh in plains and Rs.1.30 lakh in hilly areas, difficult regions, and districts covered by the Integrated Action Plan"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "residence",
+       "op": "in",
+       "value": [
+        "VILLAGE"
+       ],
+       "label": "Where you live",
+       "quote": "Households without a home, living in structures with 0, 1, and 2 kutcha walls and a kutcha roof are prioritised under PMAY-G"
+      },
+      {
+       "field": "pucca_house",
+       "op": "in",
+       "value": [
+        "NO"
+       ],
+       "label": "Pucca house",
+       "quote": "Households without a home, living in structures with 0, 1, and 2 kutcha walls and a kutcha roof are prioritised under PMAY-G"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Whether your household is on the wait list",
+     "quote": "An Aawaas+ survey was conducted to identify eligible households that were missed in the SECC 2011 based permanent wait list of PMAY-G",
+     "note": "Selection is from the SECC 2011 permanent wait list and the Aawaas+ survey, not from a fresh application alone. The Panchayat or housing office checks your name."
+    }
+   ],
+   "documents": [
+    "Ration card",
+    "Aadhaar",
+    "Job card, if any",
+    "Bank account details",
+    "Land document for the house site, if you have one",
+    "Photograph of the existing kutcha house"
+   ],
+   "apply_at": [
+    "Gram Panchayat / Village Secretariat",
+    "Housing department office at the Mandal",
+    "https://pmayg.nic.in/ for the scheme"
+   ]
+  },
+  {
+   "id": "apy",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Atal Pension Yojana (APY) - pension for unorganised sector workers",
+   "authority": "Pension Fund Regulatory and Development Authority (PFRDA), Government of India",
+   "source_id": "pfrda_apy",
+   "benefit": {
+    "text": "A government-guaranteed pension of Rs.1,000 to Rs.5,000 per month after age 60, depending on the contribution you choose.",
+    "quote": "Each subscriber under APY shall receive a Central Government guaranteed minimum pension of Rs. 1000 per month or Rs. 2000 per month or Rs. 3000 per month or Rs. 4000 per month or Rs. 5000 per month, after the age of 60 years"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "age",
+       "op": "gte",
+       "value": 18,
+       "label": "Age",
+       "quote": "The minimum age of joining APY is 18 years"
+      },
+      {
+       "field": "age",
+       "op": "lte",
+       "value": 40,
+       "label": "Age",
+       "quote": "maximum age is 40 years"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Income-tax payers excluded",
+     "quote": "from 1st October,2022, any citizen who is or has been an income-tax payer, is not eligible to join APY",
+     "note": "We ask income, not whether you file returns. If anyone in the family pays income tax, they cannot join."
+    },
+    {
+     "label": "Contribution amount",
+     "quote": "",
+     "note": "The monthly contribution depends on the pension you pick and your age. The bank's APY chart gives the figure; no number is invented here."
+    }
+   ],
+   "documents": [
+    "Savings bank or post office account",
+    "Aadhaar",
+    "Mobile number",
+    "Nominee details"
+   ],
+   "apply_at": [
+    "Your bank branch or post office - ask for the APY form",
+    "Online through the bank's net banking if it offers APY enrolment",
+    "https://pfrda.org.in/schemes/atal-pension-yojana-apy"
+   ]
+  },
+  {
+   "id": "pds-ration",
+   "branch": [
+    "family"
+   ],
+   "level": "state",
+   "name": "AP ration card / PDS rice entitlement (white and AAY cards)",
+   "authority": "Department of Consumer Affairs, Food and Civil Supplies, Government of Andhra Pradesh",
+   "source_id": "civilsupplies",
+   "benefit": {
+    "text": "Free rice: 5 kg per unit per month on a Priority (white) card, 35 kg per card per month on an AAY card, plus subsidised sugar.",
+    "quote": "Rice to Priority/White Cards - 5 kgs Per unit in the Rice Card - 0.00 ... Rice to AAY Cards - 35 kgs per card - 0.00"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "NFSA AAY Cards, NFSA PHH Cards, State AAY Cards, State PHH Cards - Total Cards 1,48,74,224"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Who qualifies for a new card",
+     "quote": "",
+     "note": "The department page lists card types and the price list, but does not state an income limit for a new card. Apply and let the office decide - do not assume a figure."
+    },
+    {
+     "label": "Portability",
+     "quote": "",
+     "note": "The page does not describe one-nation-one-ration-card portability, so nothing is claimed about it here."
+    }
+   ],
+   "documents": [
+    "Aadhaar of all family members",
+    "Income certificate",
+    "Residence proof",
+    "Existing ration card, if any",
+    "Passport photos",
+    "Bank details for linked accounts"
+   ],
+   "apply_at": [
+    "MeeSeva centre or the Village/Ward Secretariat for a new card or corrections",
+    "https://epds2.ap.gov.in/ for card services",
+    "Grievance helpdesk 1967"
+   ]
+  }
+ ]
+}
+</script>
+<script>
+window.__SCHEMES__ = JSON.parse(document.getElementById("scheme-data").textContent);
+</script>
+<script>
+/* AP Scheme Finder - static, no backend. All data comes from data/schemes.json */
+(function () {
+  "use strict";
+
+  var DATA = null;
+  var branch = null;
+  var answers = {};
+
+  var DISTRICTS = ["Alluri Sitharama Raju","Anakapalli","Anantapur","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","Nellore (Sri Potti Sriramulu)","NTR","Palnadu","Parvathipuram Manyam","Prakasam","Srikakulam","Sri Sathya Sai","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"];
+
+  var COMMON = [
+    { field:"age", type:"number", label:"How old is the person?", help:"Years. For a household pension this is the person who would receive it.", placeholder:"e.g. 42", min:0, max:110 },
+    { field:"gender", type:"chips", label:"Gender", help:"", options:[["FEMALE","Female"],["MALE","Male"],["OTHER","Other"]] },
+    { field:"district", type:"select", label:"District", help:"Andhra Pradesh", options:DISTRICTS.map(function(d){return [d,d];}) },
+    { field:"caste_category", type:"select", label:"Caste category", help:"As on the caste certificate, if you have one.", options:[
+      ["SC","SC (Scheduled Caste)"],["ST","ST (Scheduled Tribe)"],["BC","BC (Backward Class)"],
+      ["EBC_OTHER","EBC - other than Kapu"],["KAPU","Kapu"],["MINORITY","Minority"],
+      ["DISABLED","Differently abled (any category)"],["GENERAL","General / OC"],["UNKNOWN","Don't know"] ] },
+    { field:"annual_income", type:"number", label:"Total family income in a year", help:"All earners together, before tax, in rupees.", placeholder:"e.g. 120000", min:0, step:1000 },
+    { field:"disability", type:"chips", label:"Anyone in the family with a disability?", help:"40% or more, as certified.", options:[["NONE","No"],["FORTY_PLUS","Yes, 40% or more"],["UNKNOWN","Don't know"]] }
+  ];
+
+  var FAMILY = COMMON.concat([
+    { field:"residence", type:"chips", label:"Where does the family live?", help:"", options:[["VILLAGE","Village / rural"],["TOWN","Town / city"]] },
+    { field:"occupation", type:"select", label:"Main occupation", help:"The main earner's work.", options:[
+      ["FARMER_OWN","Farmer - owns or holds farm land"],["FARMER_TENANT","Farmer - tenant / cultivates others' land"],
+      ["LABOUR","Daily wage / farm labour"],["ARTISAN","Artisan or craft work"],
+      ["DRIVER","Auto, taxi or other vehicle driver"],["SALARIED","Private job"],
+      ["GOVT","Government job or pensioner"],["UNEMPLOYED","No work right now"],["OTHER","Something else"] ] },
+    { field:"land_acres", type:"number", label:"Farm land the family holds", help:"In acres. Put 0 if none.", placeholder:"e.g. 1.5", min:0, step:0.1 },
+    { field:"pucca_house", type:"chips", label:"Do you live in a pucca house?", help:"Concrete roof and brick walls counts as pucca.", options:[["YES","Yes"],["NO","No - kutcha or partly kutcha"],["UNKNOWN","Don't know"]] },
+    { field:"ration_card", type:"select", label:"Ration card", help:"", options:[
+      ["WHITE","White / rice card (priority household)"],["AAY","Antyodaya (AAY) card"],
+      ["NONE","No ration card"],["UNKNOWN","Don't know"] ] }
+  ]);
+
+  var STUDENT = COMMON.concat([
+    { field:"course_level", type:"select", label:"What is the student studying now?", help:"", options:[
+      ["SCHOOL_9_10","Class IX or X"],["SCHOOL_11_12","Class XI or XII"],["ITI","ITI trade"],
+      ["POLYTECHNIC","Polytechnic diploma"],["DEGREE","Degree (B.A, B.Sc, B.Com, B.Tech and so on)"],["PG","Post-graduation"] ] },
+    { field:"year_of_study", type:"select", label:"Which year of the course?", help:"", options:[
+      ["1","First year"],["2","Second year"],["3","Third year"],["4","Fourth year"],["5","Final year or beyond"] ] },
+    { field:"college_type", type:"select", label:"Type of school or college", help:"From the admission record.", options:[
+      ["GOVT","Government"],["AIDED","Aided"],["LOCAL_BODY","Local body school"],
+      ["PRIVATE_AFFILIATED","Private, affiliated to a state university or board"],
+      ["PRIVATE_UNIVERSITY","Private or deemed university"],["DISTANCE","Correspondence / distance education"] ] },
+    { field:"attendance", type:"chips", label:"Attendance this year", help:"Scholarships are released against attendance.", options:[["75_PLUS","75% or more"],["BELOW","Less than 75%"],["UNKNOWN","Don't know"]] },
+    { field:"merit_top20", type:"chips", label:"In Class XII, was the student above the 80th percentile?", help:"Top 20% of their stream in their board. Only matters for the central merit scholarship.", options:[["YES","Yes"],["NO","No"],["UNKNOWN","Don't know"]] },
+    { field:"otr_done", type:"chips", label:"One Time Registration (OTR) done?", help:"ST students must finish OTR before applying.", options:[["YES","Yes"],["NO","No"],["UNKNOWN","Don't know"]] }
+  ]);
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function money(n){ return "Rs." + Number(n).toLocaleString("en-IN"); }
+
+  function labelFor(field, value){
+    var q = (branch==="student"?STUDENT:FAMILY).filter(function(x){return x.field===field;})[0];
+    if(!q) return value;
+    var hit = (q.options||[]).filter(function(o){return o[0]===value;})[0];
+    return hit ? hit[1] : value;
+  }
+
+  function renderQuestions(){
+    var list = branch==="student" ? STUDENT : FAMILY;
+    var host = document.getElementById("questions");
+    host.innerHTML = list.map(function(q){
+      var inner = "";
+      if(q.type==="number"){
+        inner = '<input type="number" id="f_'+q.field+'" data-field="'+q.field+'" inputmode="numeric" placeholder="'+esc(q.placeholder||"")+'"'+(q.min!=null?' min="'+q.min+'"':'')+(q.max!=null?' max="'+q.max+'"':'')+(q.step?' step="'+q.step+'"':'')+'>';
+      } else if(q.type==="select"){
+        inner = '<select id="f_'+q.field+'" data-field="'+q.field+'"><option value="">Choose one</option>'+
+          q.options.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join("")+'</select>';
+      } else {
+        inner = '<div class="chips">'+q.options.map(function(o){
+          return '<button type="button" class="chip" data-field="'+q.field+'" data-value="'+esc(o[0])+'" aria-pressed="false">'+esc(o[1])+'</button>';
+        }).join("")+'</div>';
+      }
+      return '<div class="q"><div class="q-label">'+esc(q.label)+'</div>'+
+        (q.help?'<p class="q-help">'+esc(q.help)+'</p>':'')+inner+'</div>';
+    }).join("");
+  }
+
+  document.getElementById("questions").addEventListener("click", function(e){
+    var chip = e.target.closest(".chip"); if(!chip) return;
+    var f = chip.dataset.field, v = chip.dataset.value;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-field="'+f+'"]'), function(c){
+      c.setAttribute("aria-pressed", c===chip ? "true":"false");
+    });
+    answers[f] = v;
+  });
+
+  function readInputs(){
+    Array.prototype.forEach.call(document.querySelectorAll('#questions [data-field]'), function(el){
+      if(el.classList.contains("chip")) return;
+      if(el.value === "") { delete answers[el.dataset.field]; return; }
+      answers[el.dataset.field] = el.value;
+    });
+  }
+
+  function cmp(rule, raw){
+    var v = raw;
+    if(v === "" || v == null || v === "UNKNOWN" || v === "DK") return "unknown";
+    if(rule.op === "in") return rule.value.indexOf(String(v)) !== -1 ? "pass" : "fail";
+    var n = Number(v);
+    if(isNaN(n)) return "unknown";
+    if(rule.op === "lte") return n <= rule.value ? "pass" : "fail";
+    if(rule.op === "gte") return n >= rule.value ? "pass" : "fail";
+    if(rule.op === "gt")  return n >  rule.value ? "pass" : "fail";
+    if(rule.op === "eq")  return String(v) === String(rule.value) ? "pass" : "fail";
+    return "unknown";
+  }
+
+  function evaluate(scheme){
+    var best = "fail", matchedRules = [];
+    (scheme.rules||[]).forEach(function(set){
+      var status = "pass", used = [];
+      (set.all||[]).forEach(function(rule){
+        var r = cmp(rule, answers[rule.field]);
+        if(r === "fail") status = "fail";
+        else if(r === "unknown" && status === "pass") status = "maybe";
+        if(r !== "fail") used.push({rule:rule, result:r});
+      });
+      if(status === "pass" && best !== "pass"){ best = "pass"; matchedRules = used; }
+      else if(status === "maybe" && best === "fail"){ best = "maybe"; matchedRules = used; }
+    });
+    return {status:best, rules:matchedRules};
+  }
+
+  function renderResults(){
+    readInputs();
+    var host = document.getElementById("results");
+    var all = DATA.schemes.filter(function(s){ return (s.branch||[]).indexOf(branch) !== -1; });
+    var hits = [];
+    all.forEach(function(s){
+      var ev = evaluate(s);
+      if(ev.status === "pass" || ev.status === "maybe") hits.push({s:s, ev:ev});
+    });
+    hits.sort(function(a,b){
+      if(a.ev.status !== b.ev.status) return a.ev.status === "pass" ? -1 : 1;
+      return (b.ev.rules.length) - (a.ev.rules.length);
+    });
+
+    var src = {};
+    (DATA.sources||[]).forEach(function(s){ src[s.id] = s; });
+
+    var summary = Object.keys(answers).length ? '<div class="summary"><h3>Your answers</h3><dl>'+
+      Object.keys(answers).map(function(k){
+        var v = answers[k];
+        var shown = /^[A-Z_]+$/.test(String(v)) ? labelFor(k, v) : v;
+        if(k === "annual_income") shown = money(v);
+        if(k === "land_acres") shown = v + " acres";
+        if(k === "age") shown = v + " years";
+        return '<dt>'+esc((({age:"Age",gender:"Gender",district:"District",caste_category:"Category",annual_income:"Family income",disability:"Disability",residence:"Lives in",occupation:"Occupation",land_acres:"Farm land",pucca_house:"Pucca house",ration_card:"Ration card",course_level:"Studying",college_type:"School / college type",attendance:"Attendance",merit_top20:"Class XII top 20%",otr_done:"OTR done",year_of_study:"Year of study"})[k]||k))+'</dt><dd>'+esc(shown)+'</dd>';
+      }).join("")+'</dl></div>' : '';
+
+    var body = "";
+    if(!hits.length){
+      body = '<div class="empty"><h3>No clear match from these answers</h3>'+
+        '<p>On the rules we could verify, none of the schemes in this guide fits what you entered. That is a real answer, not a failure - we are not going to force a result.</p>'+
+        '<p>Two things worth doing: check whether a "Don\'t know" above is something you can find out (income certificate, ration card, caste certificate), and ask at your Village/Ward Secretariat or the college office, which see cases this guide does not cover.</p></div>';
+    } else {
+      body = hits.map(function(h){
+        var s = h.s, st = src[s.source_id] || {url:"#",title:"source",checked:DATA.meta.checked_on};
+        var badge = h.ev.status === "pass"
+          ? '<span class="badge ok">Likely eligible</span>'
+          : '<span class="badge check">May qualify - check at the office</span>';
+        var crit = h.ev.rules.map(function(r){
+          return '<li><span class="label">'+esc(r.rule.label)+'</span>'+(r.result==="unknown"?' <em>(you answered "don\'t know")</em>':'')+
+            '<blockquote>'+esc(r.rule.quote)+'</blockquote></li>';
+        }).join("");
+        var amb = (s.ambiguous||[]).map(function(a){
+          return '<li><span class="label">'+esc(a.label)+'</span>'+
+            (a.quote?'<blockquote>'+esc(a.quote)+'</blockquote>':'')+
+            (a.note?'<p>'+esc(a.note)+'</p>':'')+'</li>';
+        }).join("");
+        return '<article class="card">'+
+          '<div class="result-head"><h3>'+esc(s.name)+'</h3>'+badge+'</div>'+
+          '<p class="meta">'+esc(s.authority)+' &middot; '+(s.level==="state"?"Andhra Pradesh":"Government of India")+'</p>'+
+          (s.benefit && s.benefit.text ? '<p class="benefit">'+esc(s.benefit.text)+'</p>':'')+
+          '<div class="sect"><h4>What matched, and what the official page says</h4><ul class="crit">'+crit+'</ul></div>'+
+          (amb?'<div class="sect"><h4>Check at the office</h4><ul class="amb">'+amb+'</ul></div>':'')+
+          '<div class="sect cols">'+
+            '<div><h4>Carry these documents</h4><ul class="plain">'+(s.documents||[]).map(function(d){return '<li>'+esc(d)+'</li>';}).join("")+'</ul></div>'+
+            '<div><h4>Where to apply</h4><ul class="plain">'+(s.apply_at||[]).map(function(d){return '<li>'+esc(d)+'</li>';}).join("")+'</ul></div>'+
+          '</div>'+
+          '<p class="src">Source: <a href="'+esc(st.url)+'" target="_blank" rel="noopener">'+esc(st.title)+'</a> &middot; checked '+esc(st.checked)+'</p>'+
+        '</article>';
+      }).join("");
+      body = '<div class="result-head"><h2>'+hits.length+' scheme'+(hits.length===1?"":"s")+' you may qualify for</h2><span class="count">Guide only - the office decides</span></div>'+body;
+      body += '<p class="fineprint">Ordered by how much of the official criteria you meet. A "check at the office" item is something the official page leaves open - it is not a reason to assume you qualify or that you do not.</p>';
+    }
+    host.innerHTML = summary + body;
+    host.classList.remove("hidden");
+    host.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function renderSources(){
+    var host = document.getElementById("sourcelist");
+    host.innerHTML = (DATA.sources||[]).map(function(s){
+      return '<li><span class="t">'+esc(s.title)+'</span><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a> <span class="checked">&middot; checked '+esc(s.checked)+'</span></li>';
+    }).join("");
+    document.getElementById("checked").textContent = DATA.meta.checked_on;
+  }
+
+  document.querySelectorAll(".branch").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      branch = btn.dataset.branch;
+      answers = {};
+      document.querySelectorAll(".branch").forEach(function(b){ b.setAttribute("aria-pressed", b===btn ? "true":"false"); });
+      document.getElementById("quiz-title").textContent = branch==="student" ? "About the student" : "About the household";
+      renderQuestions();
+      document.getElementById("quiz").classList.remove("hidden");
+      document.getElementById("results").classList.add("hidden");
+      document.getElementById("quiz").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  document.getElementById("quiz").addEventListener("submit", function(e){
+    e.preventDefault();
+    renderResults();
+  });
+
+  document.getElementById("restart").addEventListener("click", function(){
+    branch = null; answers = {};
+    document.querySelectorAll(".branch").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("results").classList.add("hidden");
+    document.getElementById("start").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  function boot(d){ DATA = d; renderSources(); }
+  if (window.__SCHEMES__) {
+    boot(window.__SCHEMES__);
+  } else {
+    fetch("schemes.json").then(function(r){ return r.json(); }).then(boot).catch(function(err){
+      document.getElementById("sourcelist").innerHTML = '<li>Could not load schemes.json - '+esc(err.message)+'</li>';
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
