@@ -1,0 +1,1144 @@
+{
+ "meta": {
+  "title": "Andhra Pradesh Scheme Eligibility Finder",
+  "built": "2026-12-16",
+  "checked_on": "2026-12-16",
+  "disclaimer": "This is a guide, not an official determination. Every scheme is decided by the office that runs it, on the documents you produce. Nothing here is a sanction."
+ },
+ "sources": [
+  {
+   "id": "jnanabhumi",
+   "title": "Jnanabhumi - AP education and scholarship portal (Social Welfare Dept)",
+   "url": "https://jnanabhumi.ap.gov.in/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sspensions_about",
+   "title": "NTR Bharosa Pension Scheme - eligibility and pension amounts",
+   "url": "https://sspensions.ap.gov.in/SSP/Home/About",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sspensions_home",
+   "title": "NTR Bharosa Pension Scheme - G.O.Ms.No.43 dated 13.06.2024 pension revision",
+   "url": "https://sspensions.ap.gov.in/SSP/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "pmkisan_faq",
+   "title": "PM-KISAN - official FAQs (Department of Agriculture and Farmers Welfare)",
+   "url": "https://pmkisan.gov.in/Documents/FAQPMKISAN.pdf",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "pmkisan_ext",
+   "title": "PM-KISAN extended to all landholding farmer families irrespective of land size (31 May 2019)",
+   "url": "https://www.pmindia.gov.in/en/news_updates/pm-kisan-scheme-extension-to-include-all-eligible-farmer-families-irrespective-of-the-size-of-land-holdings/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nha_pmjay",
+   "title": "Ayushman Bharat PM-JAY - National Health Authority",
+   "url": "https://nha.gov.in/PM-JAY",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nrega",
+   "title": "Mahatma Gandhi NREGA - Department of Rural Development",
+   "url": "https://nrega.dord.gov.in/MGNREGA_new/Nrega_home.aspx",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "dord_pmayg",
+   "title": "Pradhan Mantri Awaas Yojana - Gramin - Department of Rural Development",
+   "url": "https://www.dord.gov.in/offerings/schemes-and-services/details/pradhan-mantri-awaas-yojana-gramin-pmay-g-gM3cTNtQWa",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "pfrda_apy",
+   "title": "Atal Pension Yojana - PFRDA",
+   "url": "https://pfrda.org.in/schemes/atal-pension-yojana-apy",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "civilsupplies",
+   "title": "AP Department of Consumer Affairs, Food and Civil Supplies - PDS price list",
+   "url": "https://civilsupplies.ap.gov.in/",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nfsa_ap",
+   "title": "NFSA - Andhra Pradesh state page (ration card types)",
+   "url": "https://nfsa.gov.in/State/AP",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sj_prematric",
+   "title": "Pre-Matric Scholarship Scheme for Scheduled Castes and Others - Ministry of Social Justice and Empowerment",
+   "url": "https://socialjustice.gov.in/schemes/23",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sj_pms_sc",
+   "title": "Post-Matric Scholarship for SC students - Ministry of Social Justice and Empowerment",
+   "url": "https://socialjustice.gov.in/schemes/25",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "sj_pms_sc_guidelines",
+   "title": "PMS-SC scheme guidelines 2020-21 to 2025-26 (PDF)",
+   "url": "https://socialjustice.gov.in/writereaddata/UploadFile/PMS_for_SCs_Scheme_Guidelines.pdf",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "dsel_nmms",
+   "title": "National Means-cum-Merit Scholarship Scheme - Department of School Education and Literacy",
+   "url": "https://www.dsel-education.gov.in/offerings/schemes-and-services/details/national-means-cum-merit-scholarship-scheme-IzNyYTMtQWa",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nsp_csss",
+   "title": "PM-USP Central Sector Scheme of Scholarship for College and University Students - guidelines (PDF)",
+   "url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "nsp",
+   "title": "National Scholarship Portal",
+   "url": "https://scholarships.gov.in/",
+   "checked": "2026-12-16"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "ap-pms-rtf",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "AP Post-Matric Scholarship - RTF (full tuition fee reimbursement)",
+   "authority": "Government of Andhra Pradesh, Social Welfare Department (Jnanabhumi)",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Full fee - tuition, special, other and exam fees - is reimbursed to the college on the student's behalf.",
+    "quote": "To provide full fee reimbursement to every eligible student, i.e.Full Fee (Tuition Fee, Special Fees, Other Fees & Exam Fees)"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC_OTHER",
+        "KAPU",
+        "MINORITY",
+        "DISABLED"
+       ],
+       "label": "Category",
+       "quote": "all eligible students belonging to the SC, ST, BC, EBC (other than Kapu), Kapu, Minority, Differently Abled categories"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "pursuing Polytechnic, ITI and Degree & above level courses in Government/Aided/Private colleges, affiliated to State Universities / Boards"
+      },
+      {
+       "field": "college_type",
+       "op": "in",
+       "value": [
+        "GOVT",
+        "AIDED",
+        "PRIVATE_AFFILIATED"
+       ],
+       "label": "Type of college",
+       "quote": "In-eligible students: Studying in Private Universities / Deemed Universities. Pursuing Correspondence / Distance education courses. Admitted under Management / Spot Quota"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "The total family annual income to be less than or equal to Rs.2.50 lakhs"
+      },
+      {
+       "field": "attendance",
+       "op": "in",
+       "value": [
+        "75_PLUS"
+       ],
+       "label": "Attendance",
+       "quote": "75% of the aggregate attendance is mandatory for release of scholarships"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Land holding",
+     "quote": "The total land holding of the family to be less than 10.00 acres of wet or 25.00 acres of dry or 25.00 acres both wet and dry land together",
+     "note": "Wet and dry land are counted differently, so the college works this out from your land record."
+    },
+    {
+     "label": "Family assets",
+     "quote": "No member of the family should be a government employee/ pensioner. No member of the family should own a four-wheeler (Taxies/Tractors/Autos are exempted). No member of the family should be an income tax payee",
+     "note": "We do not ask these. If any applies, tell the college - it decides."
+    }
+   ],
+   "documents": [
+    "Jnanabhumi Scholarship Application Form (JSAF) from the college",
+    "Aadhaar card",
+    "Caste certificate from the Village/Ward Secretariat",
+    "Income certificate from the Village/Ward Secretariat",
+    "Ration card, if available",
+    "SSC certificate or date of birth certificate",
+    "Nativity certificate from MeeSeva / Revenue Department",
+    "Bank account details of the student",
+    "Passport photo and signature"
+   ],
+   "apply_at": [
+    "Get the JSAF from your college and submit it to the Principal at admission",
+    "The Principal submits it online on Jnanabhumi",
+    "Then complete biometric verification at a MeeSeva centre using your Jnanabhumi application id and Aadhaar"
+   ]
+  },
+  {
+   "id": "ap-pms-mtf",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "AP Post-Matric Scholarship - MTF (maintenance / food and hostel charges)",
+   "authority": "Government of Andhra Pradesh, Social Welfare Department (Jnanabhumi)",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Rs.10,000 per year for ITI, Rs.15,000 for polytechnic, Rs.20,000 for degree and above, paid into the mother's account.",
+    "quote": "To provide Rs.10,000/- per person to ITI students, Rs.15,000/- per person to Polytechnic students, Rs.20,000/- per person for other Degree and above courses per year to every eligible student for food and hostel expenses. MTF shall be credited into the respective account of the mother of the eligible student"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC_OTHER",
+        "KAPU",
+        "MINORITY",
+        "DISABLED"
+       ],
+       "label": "Category",
+       "quote": "all eligible students belonging to the SC, ST, BC, EBC (other than Kapu), Kapu, Minority, Differently Abled categories"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "pursuing Polytechnic, ITI and Degree & above level courses in Government/Aided/Private colleges"
+      },
+      {
+       "field": "college_type",
+       "op": "in",
+       "value": [
+        "GOVT",
+        "AIDED",
+        "PRIVATE_AFFILIATED"
+       ],
+       "label": "Type of college",
+       "quote": "In-eligible students: Studying in Private Universities / Deemed Universities"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "The total family annual income to be less than or equal to Rs.2.50 lakhs"
+      },
+      {
+       "field": "attendance",
+       "op": "in",
+       "value": [
+        "75_PLUS"
+       ],
+       "label": "Attendance",
+       "quote": "75% of the aggregate attendance is mandatory for release of scholarships"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Mother's bank account",
+     "quote": "MTF shall be credited into the respective account of the mother of the eligible student",
+     "note": "The official page does not say what happens if the mother's account is not available. Ask the college office."
+    }
+   ],
+   "documents": [
+    "Same Jnanabhumi application as RTF",
+    "Mother's bank account details",
+    "Aadhaar of student and mother",
+    "Attendance record from the college"
+   ],
+   "apply_at": [
+    "Applied together with RTF through the college on Jnanabhumi",
+    "Attendance is verified by the college before release"
+   ]
+  },
+  {
+   "id": "ap-st-otr",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "One Time Registration (OTR) - required first step for Scheduled Tribe students",
+   "authority": "Government of Andhra Pradesh, Jnanabhumi",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Not a benefit on its own. It is the registration that must be finished before an ST scholarship application can be submitted.",
+    "quote": "All Scheduled Tribe (ST) students seeking scholarships are hereby informed to complete One Time Registration (OTR) prior to scholarship application submission"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "ST"
+       ],
+       "label": "Category",
+       "quote": "All Scheduled Tribe (ST) students seeking scholarships"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "students seeking scholarships"
+      },
+      {
+       "field": "otr_done",
+       "op": "in",
+       "value": [
+        "NO"
+       ],
+       "label": "OTR not done yet",
+       "quote": "All Scheduled Tribe (ST) students seeking scholarships are hereby informed to complete One Time Registration (OTR) prior to scholarship application submission"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Where the OTR link is",
+     "quote": "Proceed to OTR registration portal",
+     "note": "The portal link sits in the notice on the Jnanabhumi home page. We did not record a separate stable address for it, so open Jnanabhumi and use that notice."
+    }
+   ],
+   "documents": [
+    "Aadhaar",
+    "Caste (ST) certificate",
+    "SSC / date of birth proof",
+    "Active mobile number and email for the OTP"
+   ],
+   "apply_at": [
+    "Jnanabhumi home page notice, before the scholarship application",
+    "https://jnanabhumi.ap.gov.in/"
+   ]
+  },
+  {
+   "id": "prematric-sc",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "Pre-Matric Scholarship for SC students (classes IX and X)",
+   "authority": "Ministry of Social Justice and Empowerment, Government of India - paid through the State",
+   "source_id": "sj_prematric",
+   "benefit": {
+    "text": "A pre-matric scholarship for SC students in classes IX and X. The official page does not state the amount, so none is shown here.",
+    "quote": "To support, parents of children belonging to Schedules Caste and other disadvantaged categories for education of their wards studying at the Pre-Matric stage"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC"
+       ],
+       "label": "Category",
+       "quote": "Students should belong to Scheduled Caste"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "SCHOOL_9_10"
+       ],
+       "label": "Class",
+       "quote": "The students should be studying in class IX and X on a full time basis"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "Their Parent/Guardian's income should not exceed Rs. 2.50 lakh per annum"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Amount and last date",
+     "quote": "The Scheme is available for students pursuing studies in India only and will be awarded by the Government of the State/Union Territory to which the applicant belongs",
+     "note": "The page states the criteria but not the amount or the current deadline. Check at the school or the welfare office."
+    }
+   ],
+   "documents": [
+    "Caste certificate",
+    "Income certificate",
+    "Aadhaar",
+    "School bonafide / attendance certificate",
+    "Bank account details",
+    "Previous class marks memo"
+   ],
+   "apply_at": [
+    "Through the school, on the National Scholarship Portal (https://scholarships.gov.in/) or the State portal your school uses",
+    "Ask the school office which portal the current year uses"
+   ]
+  },
+  {
+   "id": "pms-sc",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "Post-Matric Scholarship for SC students (PMS-SC)",
+   "authority": "Ministry of Social Justice and Empowerment, Government of India - awarded by the State",
+   "source_id": "sj_pms_sc_guidelines",
+   "benefit": {
+    "text": "Financial assistance at post-matriculation stage for SC students, awarded by the State to which the student belongs. The guidelines set the rates; the page does not give one figure, so none is shown here.",
+    "quote": "The objective of the scheme is to appreciably increase the Gross Enrolment Ratio of SC students in higher education with a focus on those from the poorest households"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC"
+       ],
+       "label": "Category",
+       "quote": "POST MATRIC SCHOLARSHIPS TO THE STUDENTS BELONGING TO SCHEDULED CASTES FOR STUDIES IN INDIA"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "ITI",
+        "POLYTECHNIC",
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "passed the Matriculation or Higher Secondary or any higher examination of a recognized University or Board will be eligible"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 250000,
+       "label": "Family income",
+       "quote": "Scholarships will be paid to the students whose parents'/guardians' income from all sources does not exceed Rs. 2,50,000/- (Rupees Two lakh Fifty thousand only) during the last Financial Year"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Combining with the AP state scholarship",
+     "quote": "These scholarships are available for studies in India only and the awardees are selected by the State Government/Union Territory to which the applicant actually belongs",
+     "note": "A student in AP usually applies through the AP portal. Whether this central scheme or the AP RTF/MTF applies, and whether both can be taken, is decided at the office."
+    }
+   ],
+   "documents": [
+    "Caste certificate",
+    "Income certificate of the last financial year",
+    "Aadhaar",
+    "Matriculation / previous qualification certificate",
+    "Fee receipt and bonafide from the college",
+    "Bank account in the student's name"
+   ],
+   "apply_at": [
+    "National Scholarship Portal: https://scholarships.gov.in/",
+    "In AP the same student is usually routed through Jnanabhumi; ask the college which one to use"
+   ]
+  },
+  {
+   "id": "nmms",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "National Means-cum-Merit Scholarship (NMMS) - class IX to XII",
+   "authority": "Department of School Education and Literacy, Government of India - test run by the State",
+   "source_id": "dsel_nmms",
+   "benefit": {
+    "text": "Rs.12,000 per year, from class IX through class XII.",
+    "quote": "The amount of scholarship is Rs. 12000/- per annum from 1st April 2017"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "SCHOOL_9_10",
+        "SCHOOL_11_12"
+       ],
+       "label": "Class",
+       "quote": "One lakh fresh scholarships are awarded to selected students of class IX every year and their continuation / renewal in classes X to XII"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 350000,
+       "label": "Family income",
+       "quote": "Students whose parental income from all sources is not more than Rs. 3,50,000/- per annum are eligible"
+      },
+      {
+       "field": "college_type",
+       "op": "in",
+       "value": [
+        "GOVT",
+        "AIDED",
+        "LOCAL_BODY"
+       ],
+       "label": "Type of school",
+       "quote": "The students should be studying as regular student in a Government, Government-aided and local body school. Students of NVS, KVS and residential schools are not entitled"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Selection test and marks",
+     "quote": "The students must have minimum of 55 % marks or equivalent grade in Class VII examination for appearing in selection test (relaxable by 5% for SC/ST students)",
+     "note": "Selection is by a State test at class VIII. We do not ask your class VII marks, so the school decides."
+    }
+   ],
+   "documents": [
+    "Income certificate",
+    "Class VII marks memo",
+    "School bonafide certificate",
+    "Caste certificate if claiming the 5% relaxation",
+    "Aadhaar",
+    "Bank account details"
+   ],
+   "apply_at": [
+    "Through the school when the State announces the class VIII selection test",
+    "Details on the State school education department site"
+   ]
+  },
+  {
+   "id": "csss",
+   "branch": [
+    "student"
+   ],
+   "level": "central",
+   "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+   "authority": "Ministry of Education, Government of India",
+   "source_id": "nsp_csss",
+   "benefit": {
+    "text": "Rs.12,000 per year at graduation level, Rs.20,000 per year at post-graduation level.",
+    "quote": "The rate of scholarship is Rs.12,000/-per annum at Graduation level for first three years of College and University courses and Rs.20,000/-per annum at Post-Graduation level"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "DEGREE",
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "for pursuing graduate / postgraduate degree in colleges and universities and for professional courses"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 450000,
+       "label": "Family income",
+       "quote": "Students with gross parental/family income upto Rs. 4.5 lakh per annum are eligible for scholarship under the scheme"
+      },
+      {
+       "field": "merit_top20",
+       "op": "in",
+       "value": [
+        "YES"
+       ],
+       "label": "Class XII merit",
+       "quote": "Students who are above 80th percentile of successful candidates in the relevant stream from the respective Board of Examination in Class XII of 10+2 pattern or equivalent"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Merit cut-off per board",
+     "quote": "Students who are above 80th percentile of successful candidates in the relevant stream from the respective Board of Examination",
+     "note": "The percentile is worked out per board and stream. The portal shows whether you qualify when you apply."
+    }
+   ],
+   "documents": [
+    "Class XII marks memo",
+    "Income certificate",
+    "Aadhaar",
+    "College bonafide and fee receipt",
+    "Bank account seeded with Aadhaar"
+   ],
+   "apply_at": [
+    "National Scholarship Portal: https://scholarships.gov.in/",
+    "Apply in the first year of the course; renewal is yearly"
+   ]
+  },
+  {
+   "id": "ap-overseas-ambedkar",
+   "branch": [
+    "student"
+   ],
+   "level": "state",
+   "name": "Ambedkar Overseas Vidya Nidhi (overseas PG / Ph.D / MBBS)",
+   "authority": "Government of Andhra Pradesh, Social Welfare Department (Jnanabhumi)",
+   "source_id": "jnanabhumi",
+   "benefit": {
+    "text": "Financial assistance to study abroad in a top-ranked university. The page does not state the amount.",
+    "quote": "Government of Andhra Pradesh is implementing Ambedkar Overseas Vidya Nidhi Scheme for providing financial assistance to eligible students belonging to SC/ST/BC/Minority/ EBC including Kapu students to pursue PG/Ph.D/MBBS courses"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "caste_category",
+       "op": "in",
+       "value": [
+        "SC",
+        "ST",
+        "BC",
+        "EBC_OTHER",
+        "KAPU",
+        "MINORITY"
+       ],
+       "label": "Category",
+       "quote": "students belonging to SC/ST/BC/Minority/ EBC including Kapu students"
+      },
+      {
+       "field": "age",
+       "op": "lte",
+       "value": 35,
+       "label": "Age",
+       "quote": "Maximum age should not exceed 35 years as on date of publication"
+      },
+      {
+       "field": "annual_income",
+       "op": "lte",
+       "value": 800000,
+       "label": "Family income",
+       "quote": "Family income shall not exceed Rs.8.00 lakhs per annum"
+      },
+      {
+       "field": "course_level",
+       "op": "in",
+       "value": [
+        "PG"
+       ],
+       "label": "Course level",
+       "quote": "to pursue PG/Ph.D/MBBS courses"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Current cycle and last date",
+     "quote": "Last Date 30.12.2023",
+     "note": "The Jnanabhumi page still shows the 2023-24 cycle and that last date. The scheme is on the official portal but this year's dates are not stated there. Check at the office before relying on it."
+    },
+    {
+     "label": "Marks and one-per-family",
+     "quote": "Only one candidate per family eligible. Post Graduate: 60% marks in Engineering/Management/Sciences etc.",
+     "note": "We do not ask your marks or whether a sibling already took it."
+    }
+   ],
+   "documents": [
+    "Caste certificate from the Village/Ward Secretariat",
+    "Income certificate physically certified by the District Collector",
+    "Ration card, if available",
+    "SSC / date of birth certificate",
+    "Aadhaar",
+    "Nativity certificate from MeeSeva / Revenue Department",
+    "Qualifying degree and marks memo",
+    "TOEFL / IELTS / GRE / GMAT score",
+    "Unconditional offer letter from the foreign university",
+    "NEET score card for MBBS",
+    "Passport and bank details",
+    "Self-certification of no prior government assistance"
+   ],
+   "apply_at": [
+    "Jnanabhumi: https://jnanabhumi.ap.gov.in/",
+    "Confirm the current cycle at the Social Welfare / Tribal Welfare office in your district"
+   ]
+  },
+  {
+   "id": "ntr-bharosa",
+   "branch": [
+    "family"
+   ],
+   "level": "state",
+   "name": "NTR Bharosa social security pension (old age, disabled and other pensions)",
+   "authority": "Government of Andhra Pradesh, Panchayat Raj and Rural Development (SSPensions)",
+   "source_id": "sspensions_about",
+   "benefit": {
+    "text": "Rs.4,000 per month for old age, widow, weavers, toddy tappers, fishermen, single women, ART and transgender pensions; Rs.6,000 per month for disabled persons; up to Rs.10,000 per month for fully disabled and for chronic kidney disease patients on dialysis.",
+    "quote": "enhancing the Social Security Pensions amount for Old Age Persons, Widow, Toddy Tappers, Weavers, Single women, Fishermen, ART (PLHIV) Persons, Traditional Cobblers, Transgender and Dappu Artists to Rs.4000/- per month, Disabled Persons and Multi Deformity Leprosy Persons to Rs.6000/- per month, Fully Disable Persons to Rs.10,000/- per month"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "age",
+       "op": "gte",
+       "value": 60,
+       "label": "Age",
+       "quote": "Old age persons, both male and female, who are 60 years of age or above and are destitute"
+      },
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "The proposed beneficiary shall be from BPL family holding white ration card"
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "field": "disability",
+       "op": "in",
+       "value": [
+        "FORTY_PLUS"
+       ],
+       "label": "Disability",
+       "quote": "Disabled persons having a minimum of 40% disability and No age limit"
+      },
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "The proposed beneficiary shall be from BPL family holding white ration card"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Other pensions not asked here",
+     "quote": "Widow Pension: As per the Marriage Act 18 years and above. Single Women Pension: Married women who are separated / deserted shall have above 35 years of age",
+     "note": "Widow, single women, toddy tapper, weaver, fisherman, cobbler, transgender and dappu artist pensions have their own conditions. We only ask age, disability and ration card, so ask the office about the rest."
+    },
+    {
+     "label": "Not covered by another pension",
+     "quote": "He/she are not covered under any other Pension Scheme",
+     "note": "The office checks this."
+    }
+   ],
+   "documents": [
+    "White ration card",
+    "Aadhaar",
+    "Age proof (SSC certificate or equivalent)",
+    "Disability certificate of 40% or more, if applying on disability",
+    "Bank account details in the beneficiary's name",
+    "Residence proof in the district"
+   ],
+   "apply_at": [
+    "Village/Ward Secretariat for rural areas; Municipal office for urban",
+    "Sanctioning authority: MPDO in rural areas",
+    "Status and details at https://sspensions.ap.gov.in/"
+   ]
+  },
+  {
+   "id": "pmkisan",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "PM-KISAN Samman Nidhi (income support for farmer families)",
+   "authority": "Department of Agriculture and Farmers Welfare, Government of India",
+   "source_id": "pmkisan_faq",
+   "benefit": {
+    "text": "Rs.6,000 per year per family, paid in three installments of Rs.2,000 every four months.",
+    "quote": "The benefit will be provided in three equal installments of Rs. 2000/- each for every 4 months period into the bank account of all eligible beneficiaries"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "occupation",
+       "op": "in",
+       "value": [
+        "FARMER_OWN"
+       ],
+       "label": "Occupation",
+       "quote": "All landholding farmer families having cultivable landholding ... whose names appear in the land records of States/UT"
+      },
+      {
+       "field": "land_acres",
+       "op": "gt",
+       "value": 0,
+       "label": "Land holding",
+       "quote": "all land holding eligible farmer families (subject to the prevalent exclusion criteria) would avail of the benefits under this scheme"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Exclusions",
+     "quote": "All superannuated/retired pensioners whose monthly pension is Rs.10,000/-or more ... All Persons who paid Income Tax in last assessment year",
+     "note": "Government employees, pensioners above the limit and income-tax payers are excluded. The office checks this against your records."
+    },
+    {
+     "label": "Land size",
+     "quote": "Landholder Farmer families with total cultivable holding upto 2 hectares",
+     "note": "The original FAQ states a 2 hectare cap, but the scheme was later extended to all landholding families irrespective of size (31 May 2019). If your holding is above about 4.9 acres, confirm at the office."
+    }
+   ],
+   "documents": [
+    "Land records (pahani / 1-B) showing your name",
+    "Aadhaar",
+    "Bank account seeded with Aadhaar",
+    "Mobile number for eKYC"
+   ],
+   "apply_at": [
+    "https://pmkisan.gov.in/ (self-registration and eKYC)",
+    "Village Secretariat / Agriculture office, or a CSC centre",
+    "eKYC is mandatory for registered farmers"
+   ]
+  },
+  {
+   "id": "pmjay",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Ayushman Bharat PM-JAY health cover (delivered in AP through Aarogyasri)",
+   "authority": "National Health Authority, Government of India; in Andhra Pradesh through the state health scheme",
+   "source_id": "nha_pmjay",
+   "benefit": {
+    "text": "Cashless hospital cover of Rs.5 lakh per family per year for secondary and tertiary care, with no cap on family size or age.",
+    "quote": "health cover of Rs. 5 lakhs per family per year for secondary and tertiary care hospitalization to over 12 crores poor and vulnerable families"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "The households included are based on the deprivation and occupational criteria of Socio-Economic Caste Census 2011 (SECC 2011) for rural and urban areas respectively"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Whether your family is on the list",
+     "quote": "There is no restriction on the family size, age or gender",
+     "note": "PM-JAY eligibility is fixed by the SECC 2011 list, not by income alone. A white ration card usually means you are on the AP list, but the Aarogyasri / PM-JAY office confirms it from your card number."
+    },
+    {
+     "label": "Aarogyasri page not reachable",
+     "quote": "",
+     "note": "The AP Aarogyasri site (aarogyasri.ap.gov.in) did not load when this data was collected, so the AP-specific rules are not quoted here."
+    }
+   ],
+   "documents": [
+    "Ration card",
+    "Aadhaar of all family members",
+    "Income certificate, if asked",
+    "Any existing Aarogyasri card"
+   ],
+   "apply_at": [
+    "Check your name at the Aarogyasri / PM-JAY counter in a government or empanelled private hospital",
+    "Village/Ward Secretariat",
+    "https://nha.gov.in/PM-JAY for the scheme; AP runs it through the state health department"
+   ]
+  },
+  {
+   "id": "mgnrega",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Mahatma Gandhi NREGA - 100 days of guaranteed wage work",
+   "authority": "Department of Rural Development, Government of India",
+   "source_id": "nrega",
+   "benefit": {
+    "text": "At least 100 days of guaranteed wage employment in a financial year for a rural household, paid as daily wages.",
+    "quote": "providing at least 100 days of guaranteed wage employment in a financial year to every rural household whose adult members volunteer to unskilled manual work"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "residence",
+       "op": "in",
+       "value": [
+        "VILLAGE"
+       ],
+       "label": "Where you live",
+       "quote": "every rural household whose adult members volunteer to unskilled manual work"
+      },
+      {
+       "field": "age",
+       "op": "gte",
+       "value": 18,
+       "label": "Age",
+       "quote": "every rural household whose adult members volunteer to unskilled manual work"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Wage rate",
+     "quote": "",
+     "note": "The page states the 100-day guarantee but not the current AP wage rate, so no rate is shown."
+    }
+   ],
+   "documents": [
+    "Job card (apply for one if the household has none)",
+    "Aadhaar",
+    "Bank or post office account",
+    "Passport photo",
+    "Residence proof in the village"
+   ],
+   "apply_at": [
+    "Gram Panchayat - ask for a job card application",
+    "Job card and muster details at https://nrega.dord.gov.in/"
+   ]
+  },
+  {
+   "id": "pmayg",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Pradhan Mantri Awaas Yojana - Gramin (rural housing)",
+   "authority": "Department of Rural Development, Government of India",
+   "source_id": "dord_pmayg",
+   "benefit": {
+    "text": "Assistance of Rs.1.20 lakh in plains towards building a house, with a minimum unit size of 25 sq.m.",
+    "quote": "There is an increased financial aid of Rs.1.20 lakh in plains and Rs.1.30 lakh in hilly areas, difficult regions, and districts covered by the Integrated Action Plan"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "residence",
+       "op": "in",
+       "value": [
+        "VILLAGE"
+       ],
+       "label": "Where you live",
+       "quote": "Households without a home, living in structures with 0, 1, and 2 kutcha walls and a kutcha roof are prioritised under PMAY-G"
+      },
+      {
+       "field": "pucca_house",
+       "op": "in",
+       "value": [
+        "NO"
+       ],
+       "label": "Pucca house",
+       "quote": "Households without a home, living in structures with 0, 1, and 2 kutcha walls and a kutcha roof are prioritised under PMAY-G"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Whether your household is on the wait list",
+     "quote": "An Aawaas+ survey was conducted to identify eligible households that were missed in the SECC 2011 based permanent wait list of PMAY-G",
+     "note": "Selection is from the SECC 2011 permanent wait list and the Aawaas+ survey, not from a fresh application alone. The Panchayat or housing office checks your name."
+    }
+   ],
+   "documents": [
+    "Ration card",
+    "Aadhaar",
+    "Job card, if any",
+    "Bank account details",
+    "Land document for the house site, if you have one",
+    "Photograph of the existing kutcha house"
+   ],
+   "apply_at": [
+    "Gram Panchayat / Village Secretariat",
+    "Housing department office at the Mandal",
+    "https://pmayg.nic.in/ for the scheme"
+   ]
+  },
+  {
+   "id": "apy",
+   "branch": [
+    "family"
+   ],
+   "level": "central",
+   "name": "Atal Pension Yojana (APY) - pension for unorganised sector workers",
+   "authority": "Pension Fund Regulatory and Development Authority (PFRDA), Government of India",
+   "source_id": "pfrda_apy",
+   "benefit": {
+    "text": "A government-guaranteed pension of Rs.1,000 to Rs.5,000 per month after age 60, depending on the contribution you choose.",
+    "quote": "Each subscriber under APY shall receive a Central Government guaranteed minimum pension of Rs. 1000 per month or Rs. 2000 per month or Rs. 3000 per month or Rs. 4000 per month or Rs. 5000 per month, after the age of 60 years"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "age",
+       "op": "gte",
+       "value": 18,
+       "label": "Age",
+       "quote": "The minimum age of joining APY is 18 years"
+      },
+      {
+       "field": "age",
+       "op": "lte",
+       "value": 40,
+       "label": "Age",
+       "quote": "maximum age is 40 years"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Income-tax payers excluded",
+     "quote": "from 1st October,2022, any citizen who is or has been an income-tax payer, is not eligible to join APY",
+     "note": "We ask income, not whether you file returns. If anyone in the family pays income tax, they cannot join."
+    },
+    {
+     "label": "Contribution amount",
+     "quote": "",
+     "note": "The monthly contribution depends on the pension you pick and your age. The bank's APY chart gives the figure; no number is invented here."
+    }
+   ],
+   "documents": [
+    "Savings bank or post office account",
+    "Aadhaar",
+    "Mobile number",
+    "Nominee details"
+   ],
+   "apply_at": [
+    "Your bank branch or post office - ask for the APY form",
+    "Online through the bank's net banking if it offers APY enrolment",
+    "https://pfrda.org.in/schemes/atal-pension-yojana-apy"
+   ]
+  },
+  {
+   "id": "pds-ration",
+   "branch": [
+    "family"
+   ],
+   "level": "state",
+   "name": "AP ration card / PDS rice entitlement (white and AAY cards)",
+   "authority": "Department of Consumer Affairs, Food and Civil Supplies, Government of Andhra Pradesh",
+   "source_id": "civilsupplies",
+   "benefit": {
+    "text": "Free rice: 5 kg per unit per month on a Priority (white) card, 35 kg per card per month on an AAY card, plus subsidised sugar.",
+    "quote": "Rice to Priority/White Cards - 5 kgs Per unit in the Rice Card - 0.00 ... Rice to AAY Cards - 35 kgs per card - 0.00"
+   },
+   "rules": [
+    {
+     "all": [
+      {
+       "field": "ration_card",
+       "op": "in",
+       "value": [
+        "WHITE",
+        "AAY"
+       ],
+       "label": "Ration card",
+       "quote": "NFSA AAY Cards, NFSA PHH Cards, State AAY Cards, State PHH Cards - Total Cards 1,48,74,224"
+      }
+     ]
+    }
+   ],
+   "ambiguous": [
+    {
+     "label": "Who qualifies for a new card",
+     "quote": "",
+     "note": "The department page lists card types and the price list, but does not state an income limit for a new card. Apply and let the office decide - do not assume a figure."
+    },
+    {
+     "label": "Portability",
+     "quote": "",
+     "note": "The page does not describe one-nation-one-ration-card portability, so nothing is claimed about it here."
+    }
+   ],
+   "documents": [
+    "Aadhaar of all family members",
+    "Income certificate",
+    "Residence proof",
+    "Existing ration card, if any",
+    "Passport photos",
+    "Bank details for linked accounts"
+   ],
+   "apply_at": [
+    "MeeSeva centre or the Village/Ward Secretariat for a new card or corrections",
+    "https://epds2.ap.gov.in/ for card services",
+    "Grievance helpdesk 1967"
+   ]
+  }
+ ]
+}
